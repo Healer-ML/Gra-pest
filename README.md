@@ -12,7 +12,7 @@
 
 ## Abstract
 
-Fine-grained crop pest image--text retrieval is hindered by small pest targets, complex field backgrounds, inter-species visual similarity, and heterogeneous descriptions. Gra-Pest addresses these challenges with a two-stage framework: **Pest-aware Retrieval Training (PRT)** learns pest-focused cross-modal representations, while **Label-free Ranking Calibration (LRC)** stabilizes the ranked results without additional annotations or parameter updates. Experiments on CCPRD report an \(R_{\mathrm{sum}}\) of **355.11** for the complete Gra-Pest route.
+Fine-grained crop pest image--text retrieval is hindered by small pest targets, complex field backgrounds, inter-species visual similarity, and heterogeneous descriptions. Gra-Pest addresses these challenges with a two-stage framework: **Pest-aware Retrieval Training (PRT)** learns pest-focused cross-modal representations, while **Label-free Ranking Calibration (LRC)** stabilizes the ranked results without additional annotations or parameter updates. Experiments on CCPRD report an $R_{\mathrm{sum}}$ of **355.11** for the complete Gra-Pest route.
 
 ## Framework
 
@@ -22,15 +22,15 @@ Fine-grained crop pest image--text retrieval is hindered by small pest targets, 
 
 ### Two-stage formulation
 
-For an image--text collection \(\mathcal{D}\), Gra-Pest is defined as
+For an image--text collection $\mathcal{D}$, Gra-Pest is defined as
 
-\[
+$$
 \{\mathbf{S}^{(q)}\}_{q=1}^{Q}=\operatorname{SDF}(\operatorname{PCR}(\mathcal{D})),
 \qquad
 \mathbf{S}^{\mathrm{final}}=\operatorname{CB}\!\left(\operatorname{RRF}(\{\mathbf{S}^{(q)}\}_{q=1}^{Q})\right),
-\]
+$$
 
-where \(\{\mathbf{S}^{(q)}\}_{q=1}^{Q}\) denotes the frozen score matrices obtained in PRT. LRC operates on these rankings only; it does not add labels or update model parameters.
+where $\{\mathbf{S}^{(q)}\}_{q=1}^{Q}$ denotes the frozen score matrices obtained in PRT. LRC operates on these rankings only; it does not add labels or update model parameters.
 
 | Stage | Module | Academic role in crop-pest retrieval |
 | :--- | :--- | :--- |
@@ -48,16 +48,16 @@ where \(\{\mathbf{S}^{(q)}\}_{q=1}^{Q}\) denotes the frozen score matrices obtai
 | Annotation density | Five descriptions per image |
 | Visual encoder | ResNet-50 |
 | Text encoder | BERT-base-uncased |
-| Input resolution | \(384\times128\) |
+| Input resolution | $384\times128$ |
 | Evaluation | Bidirectional image-to-text and text-to-image retrieval |
 
 The reported aggregate metric is
 
-\[
+$$
 R_{\mathrm{sum}}=\sum_{k\in\{1,5,10\}}\!\left(R@k_{\mathrm{I2T}}+R@k_{\mathrm{T2I}}\right).
-\]
+$$
 
-| Setting | \(R_{\mathrm{sum}}\) |
+| Setting | $R_{\mathrm{sum}}$ |
 | :--- | ---: |
 | PRT | 347.87 |
 | PRT + RRF | 353.60 |
