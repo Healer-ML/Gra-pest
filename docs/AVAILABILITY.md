@@ -4,8 +4,8 @@ This public repository releases the environment specification, paper-facing
 configuration, and documented data/weight interfaces for Gra-pest.  The
 following are intentionally not included:
 
-- model architecture and graph-construction implementation;
-- training, distillation, listwise reranking, and inference-calibration code;
+- PCR/SDF model architecture and graph-construction implementation;
+- PRT training, SDF distillation, and LRC (RRF/CB) calibration code;
 - AGR images, annotations, text corpus, checkpoints, and experimental logs;
 - internal machine paths and any access credentials.
 
