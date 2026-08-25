@@ -1,0 +1,16 @@
+# Private data, checkpoints, and generated experiment artefacts
+data/*
+!data/README.md
+weights/*
+!weights/README.md
+runs*/
+outputs/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.log
+__pycache__/
+*.py[cod]
+.env
+.DS_Store

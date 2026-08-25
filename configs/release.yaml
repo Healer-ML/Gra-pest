@@ -1,0 +1,31 @@
+# Public, paper-facing release configuration.
+# No private filesystem paths, checkpoints, or unreleased implementation settings.
+
+project:
+  name: Gra-pest
+  task: two-stage pest image-text retrieval
+
+encoders:
+  image: ResNet-50
+  text: bert-base-uncased
+
+pipeline:
+  stage1_coarse:
+    - C2: base image-text alignment
+    - C14: cross-slot listwise reranking
+  stage2_fine:
+    - H72: safe teacher-distilled reranking
+    - H82: safe teacher-distilled reranking
+  inference_calibration:
+    - K53: reciprocal-rank fusion
+    - K70: consensus local boost
+
+reported_route:
+  final_method: Ours + K70 consensus
+  metric: Rsum
+  score: 355.11
+
+availability:
+  core_implementation: intentionally omitted
+  dataset: not distributed
+  pretrained_weights: not distributed
